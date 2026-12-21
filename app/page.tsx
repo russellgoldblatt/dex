@@ -29,6 +29,9 @@ export default async function Home() {
       <p>
         <Link href={`/u/${profile.username}`}>View your profile</Link>
       </p>
+      <p>
+        <Link href="/search">Search and log</Link>
+      </p>
       <form action={signOut}>
         <button>Log out</button>
       </form>

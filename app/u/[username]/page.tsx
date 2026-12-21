@@ -61,7 +61,7 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
 
   const { data: logs } = await supabase
     .from("logs")
-    .select("id, rating, created_at, items(title, year, type)")
+    .select("id, rating, created_at, items(id, title, year, type)")
     .eq("user_id", profile.id)
     .eq("status", "done")
     .order("created_at", { ascending: false })
@@ -77,7 +77,7 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
         <ul>
           {logs.map((log) => (
             <li key={log.id}>
-              {log.items?.title}
+              {log.items && <Link href={`/items/${log.items.id}`}>{log.items.title}</Link>}
               {log.items?.year ? ` (${log.items.year})` : ""}
               {log.rating ? ` · ${log.rating / 2}/5` : ""}
             </li>
