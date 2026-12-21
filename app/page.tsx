@@ -26,6 +26,9 @@ export default async function Home() {
     <main style={{ maxWidth: 480, margin: "4rem auto", padding: "0 1rem" }}>
       <h1>Dex</h1>
       <p>Signed in as @{profile.username}</p>
+      <p>
+        <Link href={`/u/${profile.username}`}>View your profile</Link>
+      </p>
       <form action={signOut}>
         <button>Log out</button>
       </form>
