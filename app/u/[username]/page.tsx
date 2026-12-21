@@ -80,6 +80,12 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
               {log.items && <Link href={`/items/${log.items.id}`}>{log.items.title}</Link>}
               {log.items?.year ? ` (${log.items.year})` : ""}
               {log.rating ? ` · ${log.rating / 2}/5` : ""}
+              {isOwner && (
+                <>
+                  {" · "}
+                  <Link href={`/logs/${log.id}/edit`}>Edit</Link>
+                </>
+              )}
             </li>
           ))}
         </ul>

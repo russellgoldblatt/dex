@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { LogFields } from "@/components/log-fields";
 import { createLog } from "./actions";
 
 const wrap = { maxWidth: 560, margin: "3rem auto", padding: "0 1rem" } as const;
@@ -14,7 +15,6 @@ const TYPE_LABEL: Record<string, string> = {
   podcast: "Podcast",
   exhibition: "Exhibition",
 };
-const RATINGS = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 
 type Params = Promise<{ id: string }>;
 type SearchParams = Promise<{ error?: string }>;
@@ -82,9 +82,17 @@ async function Item({ params, searchParams }: { params: Params; searchParams: Se
       </div>
 
       {myLogs && myLogs.length > 0 && (
-        <p>
-          You&apos;ve logged this {myLogs.length} {myLogs.length === 1 ? "time" : "times"}.
-        </p>
+        <>
+          <h2>Your logs</h2>
+          <ul>
+            {myLogs.map((log) => (
+              <li key={log.id}>
+                {log.consumed_on ?? log.created_at.slice(0, 10)}
+                {log.rating ? ` · ${log.rating / 2}/5` : ""} · <Link href={`/logs/${log.id}/edit`}>Edit</Link>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <h2>Log this</h2>
@@ -93,41 +101,7 @@ async function Item({ params, searchParams }: { params: Params; searchParams: Se
       {user ? (
         <form action={createLog} style={{ display: "grid", gap: "0.75rem" }}>
           <input type="hidden" name="itemId" value={item.id} />
-
-          <label>
-            Rating
-            <select name="rating" defaultValue="" style={{ display: "block" }}>
-              <option value="">No rating</option>
-              {RATINGS.map((n) => (
-                <option key={n} value={n}>
-                  {n / 2} / 5
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Date (optional)
-            <input type="date" name="consumedOn" style={{ display: "block" }} />
-          </label>
-
-          <label>
-            Review (optional)
-            <textarea name="review" rows={5} maxLength={5000} style={{ display: "block", width: "100%" }} />
-          </label>
-
-          <label>
-            <input type="checkbox" name="spoilers" /> Contains spoilers
-          </label>
-          <label>
-            <input type="checkbox" name="repeat" /> Rewatch / reread / relisten
-          </label>
-
-          <label>
-            Tags (comma separated)
-            <input name="tags" style={{ display: "block", width: "100%" }} />
-          </label>
-
+          <LogFields />
           <button>Save log</button>
         </form>
       ) : (
