@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { openLibraryProvider } from "./openlibrary";
 import { tmdbProvider } from "./tmdb";
 import type { CatalogueProvider, MediaType, SearchResult } from "./types";
 
@@ -7,6 +8,7 @@ import type { CatalogueProvider, MediaType, SearchResult } from "./types";
 const providers: Partial<Record<MediaType, CatalogueProvider>> = {
   movie: tmdbProvider,
   tv: tmdbProvider,
+  book: openLibraryProvider,
 };
 
 export const searchableTypes = Object.keys(providers) as MediaType[];

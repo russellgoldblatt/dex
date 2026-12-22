@@ -115,6 +115,9 @@ async function Item({ params, searchParams }: { params: Params; searchParams: Se
           This product uses the TMDB API but is not endorsed or certified by TMDB.
         </p>
       )}
+      {item.external_source === "openlibrary" && (
+        <p style={{ fontSize: "0.8rem" }}>Book data from Open Library.</p>
+      )}
     </main>
   );
 }

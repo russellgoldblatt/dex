@@ -6,7 +6,7 @@ import { isSearchableType, searchableTypes, unifiedSearch } from "@/lib/catalogu
 import { openResult } from "./actions";
 
 const wrap = { maxWidth: 640, margin: "3rem auto", padding: "0 1rem" } as const;
-const TYPE_LABEL: Record<string, string> = { movie: "Movie", tv: "TV show" };
+const TYPE_LABEL: Record<string, string> = { movie: "Movie", tv: "TV show", book: "Book" };
 
 type SearchParams = Promise<{ q?: string; type?: string; error?: string }>;
 
@@ -49,6 +49,7 @@ async function Search({ searchParams }: { searchParams: SearchParams }) {
           <option value="all">All</option>
           <option value="movie">Movies</option>
           <option value="tv">TV</option>
+          <option value="book">Books</option>
         </select>
         <button>Search</button>
       </form>
@@ -78,13 +79,14 @@ async function Search({ searchParams }: { searchParams: SearchParams }) {
                 {hit.year ? ` (${hit.year})` : ""}
               </button>
               <div>{TYPE_LABEL[hit.type] ?? hit.type}</div>
+              {hit.creator && <div>{hit.creator}</div>}
             </form>
           </li>
         ))}
       </ul>
 
       <p style={{ fontSize: "0.8rem" }}>
-        This product uses the TMDB API but is not endorsed or certified by TMDB.
+        This product uses the TMDB API but is not endorsed or certified by TMDB. Book data from Open Library.
       </p>
     </main>
   );
